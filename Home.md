@@ -86,7 +86,21 @@ This is another "this is not elegant, we should fix this" thing - right now, eve
 18. Okay, the silly stuff is done, now we can build! Type:  
 `./case.build`  
 (or, if you're on Cheyenne, `qcmd -- ./case.build`)  
-Don't be concerned if this takes a while. Like, 10 or 20 minutes. It goes much faster if you've been building a lot lately, but if it is the first time you're compiling this code, expect it to be kinda slow. 
+Don't be concerned if this takes a while. Like, 10 or 20 minutes. It goes much faster if you've been building a lot lately, but if it is the first time you're compiling this code, expect it to be kinda slow. If you're building with a DATM rather than CAM, this will be faster, though still slower than it **needs** to be, because in addition to compiling SLIM, it is going to compile a bunch of CLM also - even though it won't run CLM. That... needs to be tidied up. (It works the way it is, and tidying it up in such a way that it will integrate **properly** with the rest of CESM is something that I need help with!) 
+
+## Configure your run
+This section is about deciding how long you want to run for, how much wall time you want to ask for, what account to charge (on Cheyenne), etc... All of this is the same as a regular CESM run - see their MUCH MORE CONCISE / CLEAR documentation here: `http://www.cesm.ucar.edu/models/cesm2/`
+19. edit `env_run.xml` to set, in particular, `STOP_OPTION` and `STOP_N` to be whatever you want them to be. Its your world, you decide how long it gets to exist :p .
+20. SUBMIT YOUR CASE! How exciting. Unleash it on the queue, cross your fingers, and hope everything works...  
+`./case.submit`
+
+## Check on your run
+21. If you're on Cheyenne, you can check on the status of your job using `qstat -u $user`  
+
+## Look for your putput
+22. Your output will be written to scratch space (which, incidentally, is also where the model compiled to). For the example I've been building here, that is:  
+`/gpfs/fs1/scratch/mlague/slim_cam5_som_example/run`  
+23. I'm still stuck in the queue at the moment, so I have no idea if this failed or not... 
 
 
 
