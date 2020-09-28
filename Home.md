@@ -28,7 +28,18 @@ Building a SLIM-CESM run is very similar to building a normal CESM run, just wit
 - The input files for SLIM are not currently in the main input folder of CESM data on Cheyenne. But, the input files are small and are the main way the user modifies how SLIM looks, so you'll likely want to change this file to control what your land looks like. An example file is included on this page. 
 
 
+***
+
+
+
 # Getting Started:
+
+Detailed instructions coming soon. Below is a work in progress that rapidly deteriorates!
+
+***
+
+
+
 
 These steps should take you from the "download the code from github" step all they way to "yay, I'm running a SLIM-CESM simulation!"
 
@@ -37,11 +48,13 @@ These steps should take you from the "download the code from github" step all th
 2. Make sure you're on the (as of Sept 2020, anyhow) branch called **cesm2_2_slim**
 3. In the terminal/command line, log on to whatever server you'd like your copy of the SLIM source code to live. For me, I'm using Cheyenne - if you use this computer, you can see where I've downloaded the SLIM code here:
 /glade/u/home/mlague/cesm_source/slim_example
-4. Copy the code from github to your folder! e.g. 
+4. Copy the code from github to your folder! e.g.   
 `git clone https://github.com/marysa/SimpleLand.git`
-5. You'll now have a folder called "SimpleLand". Open it. 
+5. You'll now have a folder called "SimpleLand". Open it.   
 `cd SimpleLand`
-6. Now you'll need to checkout all the "external" components SLIM needs to run - in particular, this is going to go fetch the source code for CAM. To do this, type:
-`./manage_externals/checkout_externals`
+6. Now you'll need to checkout all the "external" components SLIM needs to run - in particular, this is going to go fetch the source code for CAM. To do this, type:  
+`./manage_externals/checkout_externals`  
+Note that it is also going to download a bunch of other stuff, like all the FATES source code, that technically SLIM doesn't, and indeed can't, ever use. One day this will be tidied up enough such that this no longer needs to happen (not downloading it is easy, my problem is that when the model initializes it looks for that source code and is unhappy when it can't find it - I haven't taken the time to figure out how to make this stop happening since it isn't a problem if I'm willing to cart around a little extra model baggage... Not ideal, but again, it is on the list of things to clean up later!) 
+7. Bummer. It looks like the get_externals is trying to get CAM code from svn, where it used to live, rather that git, where it lives now. I haven't downloaded SLIM in a while, so didn't realize this was an issue. 
 
 
