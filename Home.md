@@ -55,6 +55,40 @@ These steps should take you from the "download the code from github" step all th
 6. Now you'll need to checkout all the "external" components SLIM needs to run - in particular, this is going to go fetch the source code for CAM. To do this, type:  
 `./manage_externals/checkout_externals`  
 Note that it is also going to download a bunch of other stuff, like all the FATES source code, that technically SLIM doesn't, and indeed can't, ever use. One day this will be tidied up enough such that this no longer needs to happen (not downloading it is easy, my problem is that when the model initializes it looks for that source code and is unhappy when it can't find it - I haven't taken the time to figure out how to make this stop happening since it isn't a problem if I'm willing to cart around a little extra model baggage... Not ideal, but again, it is on the list of things to clean up later!) 
-7. Bummer. It looks like the get_externals is trying to get CAM code from svn, where it used to live, rather that git, where it lives now. I haven't downloaded SLIM in a while, so didn't realize this was an issue. 
+7. Piffle. It looks like the get_externals is trying to get CAM code from svn, where it used to live, rather that git, where it lives now. I haven't downloaded SLIM in a while, so didn't realize this was an issue. Okay, I've updated the Externals.cfg file to hopefully go and retrieve the appropriate version of CAM from github. I'm not pushing it to here until I finish this walk through to make sure it actually works, though... 
+
+## Create a test case! 
+
+In particular, I'll walk through a SLIM-CAM-SOM example here. We're going to use longnames to configure the compsets, so you can make whatever you want (e.g. an offline SLIM-only run forced with reanlalysis), but the coupled one is more involved so I'll walk through it here. You can tweak this as necessary to get the setup you want. 
+
+8. Navigate to the cime/scripts folder. If you're following along on Cheyenne, this is:
+`/glade/u/home/mlague/cesm_source/slim_example/SimpleLand/cime/scripts` 
+9. Create a case! In this example, my casename is **slim_cam5_som_example**, and I'm creating it with year 2000 co2, orbital forcing, etc, CAM50, a slab ocean (DOCN%SOM), and SLIM - note that in the "land" place, we're telling it we're using CLM50%BGC - but in the actual source code for the land model, CLM has been clobbered and SLIM is sitting there instead. This is why you still have to use this github repo to run SLIM, and is the main hurdle to getting it into CESM properly...  
+`./create_newcase --case /glade/u/home/mlague/cesmruns/simple_land/slim_cam5_som_example --compset 2000_CAM50_CLM50%BGC_CICE_DOCN%SOM_SROF_SGLC_SWAV --res f19_g16 --run-unsupported`  
+
+## Navigate to your new case - we still need to make some tweaks to get this up and running! 
+I'm going to refer to this as your "case folder".  e.g. for me:  
+`/glade/u/home/mlague/cesmruns/simple_land/slim_cam5_som_example`
+You'll need to make (or copy) some surface data files to get your run going. This includes a file `mml_surdat' that is like `fsurdat' for clm, and basically tells SLIM what its land surface properties are on a lat x lon x month grid. Also, if you're running with a slab ocean (like this example), you may want a qflux file. I've put an example of each of these files (a very idealized SLIM input file where all land looks the same and has an albedo of 0.1, and a qflux file from a coupled CESM1.2 land-atm-ocean run) in a different repo, here: https://github.com/marysa/SLIM_files
+
+10. You'll need to make (or copy) a surface data file someplace onto the computer/server you're going to be running SLIM from. For example, I've got a file here (and also in the above repo):  
+`/glade/u/home/mlague/cesmruns/simple_land/inputs/global_pert/Cheyenne_inputs/globalconst_alpha0.1_soilcv2e6_hc0.1_rs100.0_glc_hc0.01_f19_20170829.nc`
+11. If you're using a slab ocean, you'll also need a file for q-fluxes. I've got a file here (and also in the above repo):  
+`/glade/p/work/mlague/CESM/som/qflux/pop_frc.b.e11.B1850C5CN.f09_g16.005.082914_j.nc`  
+12. If you're using a slab ocean, copy the file `user_docn.streams.txt.som` from the above repo (https://github.com/marysa/SLIM_files) into your case folder. Inside the `user_docn.streams.txt.som`, update the appropriate lines so the location and name of your qflux file are correct. 
+13. Run `./case.setup`  
+14. Copy the file user_nl_clm from https://github.com/marysa/SLIM_files, or edit the user_nl_clm file that just popped up to point to the input file netcdf file that is going to control what SLIM looks like. E.g. for me, this is the line:  
+`mml_surdat = '/glade/u/home/mlague/cesmruns/simple_land/inputs/global_pert/Cheyenne_inputs/globalconst_alpha0.1_soilcv2e6_hc0.1_rs100.0_glc_hc0.01_f19_20170829.nc'`
+15. Request SLIM output, and no CLM output.  
+This is another "this is not elegant, we should fix this" thing - right now, even though CLM doesn't run, it initializes **all of the clm variables**. So, to avoid printing a bunch of blank CLM variables to a netcdf file, and to get the SLIM variables instead, you'll want to (a) suppress all history output, then (b) explicitly request whatever variables you want from SLIM. These are the lines `hist_empty_htpaces = .true.` and `hist_fincl1 = ...` in the example user_nl_clm file. 
+16. Another silly thing, which may be specific to Cheyenne and has been fixed in the main CESM release code! Before building, go into the xml file `env_mach_specific.xml`, and move the line `<arg name="labelstdout">-p "%g:"</arg>` so it sits one line higher than it does right now, above `<arg name="anum_tasks"> -np {{ total_tasks }}</arg>`. I'm not kidding. It won't run (on Cheyenne) if you don't do this (or it wouldn't...). I don't know why this is a problem, and why moving the lines fixes it. Erik Kluzek could tell you :p . Note, xml files are very picky about maintaining appropriate spacing - so keep the same indenting that it has right now! Just swap those two lines. 
+17. At this point, you may have to modify env_mach_pes.xml and/or other files specifically to run on the computer you are using (if you are not using Cheyenne).  
+18. Okay, the silly stuff is done, now we can build! Type:  
+`./case.build`  
+(or, if you're on Cheyenne, `qcmd -- ./case.build`)  
+Don't be concerned if this takes a while. Like, 10 or 20 minutes. It goes much faster if you've been building a lot lately, but if it is the first time you're compiling this code, expect it to be kinda slow. 
+
+
+
 
 
