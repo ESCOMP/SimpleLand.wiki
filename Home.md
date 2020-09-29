@@ -97,10 +97,11 @@ This section is about deciding how long you want to run for, how much wall time 
 ## Check on your run
 21. If you're on Cheyenne, you can check on the status of your job using `qstat -u $user`  
 
-## Look for your putput
+## Look for your output
 22. Your output will be written to scratch space (which, incidentally, is also where the model compiled to). For the example I've been building here, that is:  
-`/gpfs/fs1/scratch/mlague/slim_cam5_som_example/run`  
-23. I'm still stuck in the queue at the moment, so I have no idea if this failed or not... 
+`/gpfs/fs1/scratch/mlague/slim_cam5_som_example/run`  (which will likely get purged before anybody reads this and goes looking for it, but I provide it more as an example of where to go looking for your own scratch/run folder than as a "go look here for something" example)
+23. Hopefully it is running. History files and log files will start showing up in your scratch/run folder. If you told it to archive your output (default in CESM is to move your output to the "short-term archive" out of your run folder), then once the run finishes, it will take all your history files and move them to some other specified folder. For me, that is /gpfs/fs1/scratch/mlague/archive/slim_cam5_som_example
+
 
 
 
