@@ -106,10 +106,12 @@ This section is about deciding how long you want to run for, how much wall time 
 
 # Customizing your SLIM run
 * Take a look at the example input file https://github.com/marysa/SLIM_files/blob/master/globalconst_alpha0.1_soilcv2e6_hc0.1_rs100.0_glc_hc0.01_f19_20170829.nc . You'll want to make a netcdf file like this (or, I suggest, edit this one), to reflect how you want your land surface to look. E.g. if you want your albedo to have a nice pattern, modify the `alb_gvd` (ground visible direct), `alb_gvf` (ground visible diffuse), `alb_gnd`, `alb_gnf` (ground near-ir direct/diffuse) variables. Right now, SLIM takes an input file that is lat x lon x month. If you wanted to prescribe a time-evolving albedo (e.g. a different albedo every year, not just every month), we'd probably have to tweak the code to handle that. 
+* The file https://github.com/marysa/SLIM_files/blob/master/slim_realistic_fromCLM5_alb2000_hc2000_rs2000annual_f19_20190621.nc has a spatially varying set of land surface properties, as an example of a slightly less idealized setup for SLIM (spatially varying albedo, evaporative resistance, and aerodynamic roughness - but still spatially uniform soil thermal properties, bucket capacity, etc). 
 * Tweaking the code: the primary file controlling all of the physics in SLIM is `mml_main.F90`, which sits in `SimpleLand/src/main`, or, in the example on Cheyenne, here:  
 `/glade/u/home/mlague/cesm_source/slim_example/SimpleLand/src/main/mml_main.F90`  
 If you want to mess with the physics (make sure you want to do that before starting haha), this is the file to dig into. 
 * If you want to run with a different compset: usually I use the longname option to declare my compset, though I actually did name a few (you can find them in `SimpleLand/cime_config/config_compsets.xml`. For example, instead of using the longname option for your compset, you could use `H` and `K` compsets, which are, respectively, coupled and offline SLIM runs in CESM. E.g. `K_HIST_MMLOFFLINE_GSWP3` which has the longname `HIST_DATM%GSWP3v1_CLM45%BGC_SICE_SOCN_SROF_SGLC_SWAV`, or `H_MML_2000_CAM5_BGC` which has the longname `2000_CAM50_CLM45%BGC_CICE_DOCN%SOM_SROF_SGLC_SWAV`. 
+
 
 
 
