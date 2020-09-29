@@ -102,8 +102,16 @@ This section is about deciding how long you want to run for, how much wall time 
 `/gpfs/fs1/scratch/mlague/slim_cam5_som_example/run`  (which will likely get purged before anybody reads this and goes looking for it, but I provide it more as an example of where to go looking for your own scratch/run folder than as a "go look here for something" example)
 23. Hopefully it is running. History files and log files will start showing up in your scratch/run folder. If you told it to archive your output (default in CESM is to move your output to the "short-term archive" out of your run folder), then once the run finishes, it will take all your history files and move them to some other specified folder. For me, that is /gpfs/fs1/scratch/mlague/archive/slim_cam5_som_example
 
+24. That's it! 
+
+# Customizing your SLIM run
+* Take a look at the example input file https://github.com/marysa/SLIM_files/blob/master/globalconst_alpha0.1_soilcv2e6_hc0.1_rs100.0_glc_hc0.01_f19_20170829.nc . You'll want to make a netcdf file like this (or, I suggest, edit this one), to reflect how you want your land surface to look. E.g. if you want your albedo to have a nice pattern, modify the `alb_gvd` (ground visible direct), `alb_gvf` (ground visible diffuse), `alb_gnd`, `alb_gnf` (ground near-ir direct/diffuse) variables. Right now, SLIM takes an input file that is lat x lon x month. If you wanted to prescribe a time-evolving albedo (e.g. a different albedo every year, not just every month), we'd probably have to tweak the code to handle that. 
+* Tweaking the code: the primary file controlling all of the physics in SLIM is `mml_main.F90`, which sits in `SimpleLand/src/main`, or, in the example on Cheyenne, here:  
+`/glade/u/home/mlague/cesm_source/slim_example/SimpleLand/src/main/mml_main.F90`  
+If you want to mess with the physics (make sure you want to do that before starting haha), this is the file to dig into. 
 
 
 
+# Notes on the 
 
 
