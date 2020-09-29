@@ -82,7 +82,7 @@ You'll need to make (or copy) some surface data files to get your run going. Thi
 15. Request SLIM output, and no CLM output.  
 This is another "this is not elegant, we should fix this" thing - right now, even though CLM doesn't run, it initializes **all of the clm variables**. So, to avoid printing a bunch of blank CLM variables to a netcdf file, and to get the SLIM variables instead, you'll want to (a) suppress all history output, then (b) explicitly request whatever variables you want from SLIM. These are the lines `hist_empty_htpaces = .true.` and `hist_fincl1 = ...` in the example user_nl_clm file. 
 16. Another silly thing, which may be specific to Cheyenne and has been fixed in the main CESM release code! Before building, go into the xml file `env_mach_specific.xml`, and move the line `<arg name="labelstdout">-p "%g:"</arg>` so it sits one line higher than it does right now, above `<arg name="anum_tasks"> -np {{ total_tasks }}</arg>`. I'm not kidding. It won't run (on Cheyenne) if you don't do this (or it wouldn't...). I don't know why this is a problem, and why moving the lines fixes it. Erik Kluzek could tell you :p . Note, xml files are very picky about maintaining appropriate spacing - so keep the same indenting that it has right now! Just swap those two lines. 
-17. At this point, you may have to modify env_mach_pes.xml and/or other files specifically to run on the computer you are using (if you are not using Cheyenne).  
+17. At this point, you may have to modify env_mach_pes.xml and/or other files specifically to run on the computer you are using (if you are not using Cheyenne).  There is an example file for this in https://github.com/marysa/SLIM_files, which you should use if running a CAM/SOM/SLIM run like this on Cheyenne (what it defaults to right now will work, it just will cost you a lot of wall clock hours). 
 18. Okay, the silly stuff is done, now we can build! Type:  
 `./case.build`  
 (or, if you're on Cheyenne, `qcmd -- ./case.build`)  
@@ -109,9 +109,7 @@ This section is about deciding how long you want to run for, how much wall time 
 * Tweaking the code: the primary file controlling all of the physics in SLIM is `mml_main.F90`, which sits in `SimpleLand/src/main`, or, in the example on Cheyenne, here:  
 `/glade/u/home/mlague/cesm_source/slim_example/SimpleLand/src/main/mml_main.F90`  
 If you want to mess with the physics (make sure you want to do that before starting haha), this is the file to dig into. 
+* If you want to run with a different compset: usually I use the longname option to declare my compset, though I actually did name a few (you can find them in `SimpleLand/cime_config/config_compsets.xml`. For example, instead of using the longname option for your compset, you could use `H` and `K` compsets, which are, respectively, coupled and offline SLIM runs in CESM. E.g. `K_HIST_MMLOFFLINE_GSWP3` which has the longname `HIST_DATM%GSWP3v1_CLM45%BGC_SICE_SOCN_SROF_SGLC_SWAV`, or `H_MML_2000_CAM5_BGC` which has the longname `2000_CAM50_CLM45%BGC_CICE_DOCN%SOM_SROF_SGLC_SWAV`. 
 
-
-
-# Notes on the 
 
 
