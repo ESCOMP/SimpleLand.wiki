@@ -55,7 +55,7 @@ These steps should take you from the "download the code from github" step all th
 6. Now you'll need to checkout all the "external" components SLIM needs to run - in particular, this is going to go fetch the source code for CAM. To do this, type:  
 `./manage_externals/checkout_externals`  
 Note that it is also going to download a bunch of other stuff, like all the FATES source code, that technically SLIM doesn't, and indeed can't, ever use. One day this will be tidied up enough such that this no longer needs to happen (not downloading it is easy, my problem is that when the model initializes it looks for that source code and is unhappy when it can't find it - I haven't taken the time to figure out how to make this stop happening since it isn't a problem if I'm willing to cart around a little extra model baggage... Not ideal, but again, it is on the list of things to clean up later!) 
-7. Piffle. It looks like the get_externals is trying to get CAM code from svn, where it used to live, rather that git, where it lives now. I haven't downloaded SLIM in a while, so didn't realize this was an issue. Okay, I've updated the Externals.cfg file to hopefully go and retrieve the appropriate version of CAM from github. I'm not pushing it to here until I finish this walk through to make sure it actually works, though... 
+7. this step no longer exists :) 
 
 ## Create a test case! 
 
