@@ -13,7 +13,7 @@ In the current format, SLIM works coupled with CESM2.1 - that is, if whatever co
 
 - SLIM runoff isn't currently being passed to the coupler; if you're wanting to run with a dynamic ocean (not a slab ocean or fixed SSTs), we'll need to implement that. Straightforward enough for liquid water, but we'll likely have to devise some sort of "calving" scheme to avoid snow building up over Greenland/Antarctica. 
 
-- I've typically used SLIM with a slab ocean, where the q-fluxes for the slab ocean come from a coupled CAM5 CESM simulation. These q-fluxes may or may not be suitable for your purposes. 
+- I've typically used SLIM with a slab ocean in a realistic continental configuration, where the q-fluxes for the slab ocean come from a coupled CAM5 CESM simulation. These q-fluxes may or may not be suitable for your purposes. 
 
 Notable details:
 
