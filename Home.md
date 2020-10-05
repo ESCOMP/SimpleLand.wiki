@@ -59,7 +59,7 @@ Note that it is also going to download a bunch of other stuff, like all the FATE
 
 ## Create a test case! 
 
-In particular, I'll walk through a SLIM-CAM-SOM example here. We're going to use longnames to configure the compsets, so you can make whatever you want (e.g. an offline SLIM-only run forced with reanlalysis), but the coupled one is more involved so I'll walk through it here. You can tweak this as necessary to get the setup you want. 
+In particular, I'll walk through a SLIM-CAM-SOM example here. We're going to use longnames to configure the compsets, so you can make whatever you want (e.g. an offline SLIM-only run forced with reanlalysis), but the coupled one is (kind of) more involved so I'll walk through it here. You can tweak this as necessary to get the setup you want. The *most* involved SLIM setup is if you want to (a) run coupled with CAM and save all the coupler output to (b) force an offline SLIM run with the atmospheric data of the coupled run. Instructions to do that will be added later. 
 
 8. Navigate to the cime/scripts folder. If you're following along on Cheyenne, this is:
 `/glade/u/home/mlague/cesm_source/slim_example/SimpleLand/cime/scripts` 
