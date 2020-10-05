@@ -89,8 +89,8 @@ This is another "this is not elegant, we should fix this" thing - right now, eve
 Don't be concerned if this takes a while. Like, 10 or 20 minutes. It goes much faster if you've been building a lot lately, but if it is the first time you're compiling this code, expect it to be kinda slow. If you're building with a DATM rather than CAM, this will be faster, though still slower than it **needs** to be, because in addition to compiling SLIM, it is going to compile a bunch of CLM also - even though it won't run CLM. That... needs to be tidied up. (It works the way it is, and tidying it up in such a way that it will integrate **properly** with the rest of CESM is something that I need help with!) 
 
 ## Configure your run
-This section is about deciding how long you want to run for, how much wall time you want to ask for, what account to charge (on Cheyenne), etc... All of this is the same as a regular CESM run - see their MUCH MORE CONCISE / CLEAR documentation here: `http://www.cesm.ucar.edu/models/cesm2/`
-19. edit `env_run.xml` to set, in particular, `STOP_OPTION` and `STOP_N` to be whatever you want them to be. Its your world, you decide how long it gets to exist :p .
+This section is about deciding how long you want to run for, how much wall time you want to ask for, what account to charge (on Cheyenne), etc... All of this is the same as a regular CESM run - see their MUCH MORE CONCISE / CLEAR documentation here: `http://www.cesm.ucar.edu/models/cesm2/`  
+19. edit `env_run.xml` to set, in particular, `STOP_OPTION` and `STOP_N` to be whatever you want them to be. Its your world, you decide how long it gets to exist :p .  
 20. SUBMIT YOUR CASE! How exciting. Unleash it on the queue, cross your fingers, and hope everything works...  
 `./case.submit`
 
@@ -99,18 +99,18 @@ This section is about deciding how long you want to run for, how much wall time 
 
 ## Look for your output
 22. Your output will be written to scratch space (which, incidentally, is also where the model compiled to). For the example I've been building here, that is:  
-`/gpfs/fs1/scratch/mlague/slim_cam5_som_example/run`  (which will likely get purged before anybody reads this and goes looking for it, but I provide it more as an example of where to go looking for your own scratch/run folder than as a "go look here for something" example)
-23. Hopefully it is running. History files and log files will start showing up in your scratch/run folder. If you told it to archive your output (default in CESM is to move your output to the "short-term archive" out of your run folder), then once the run finishes, it will take all your history files and move them to some other specified folder. For me, that is /gpfs/fs1/scratch/mlague/archive/slim_cam5_som_example
+`/gpfs/fs1/scratch/mlague/slim_cam5_som_example/run`  (which will likely get purged before anybody reads this and goes looking for it, but I provide it more as an example of where to go looking for your own scratch/run folder than as a "go look here for something" example)  
+23. Hopefully it is running. History files and log files will start showing up in your scratch/run folder. If you told it to archive your output (default in CESM is to move your output to the "short-term archive" out of your run folder), then once the run finishes, it will take all your history files and move them to some other specified folder. For me, that is /gpfs/fs1/scratch/mlague/archive/slim_cam5_som_example  
 
-24. That's it! 
+24. That's it!   
 
-# Customizing your SLIM run
-* Take a look at the example input file https://github.com/marysa/SLIM_files/blob/master/globalconst_alpha0.1_soilcv2e6_hc0.1_rs100.0_glc_hc0.01_f19_20170829.nc . You'll want to make a netcdf file like this (or, I suggest, edit this one), to reflect how you want your land surface to look. E.g. if you want your albedo to have a nice pattern, modify the `alb_gvd` (ground visible direct), `alb_gvf` (ground visible diffuse), `alb_gnd`, `alb_gnf` (ground near-ir direct/diffuse) variables. Right now, SLIM takes an input file that is lat x lon x month. If you wanted to prescribe a time-evolving albedo (e.g. a different albedo every year, not just every month), we'd probably have to tweak the code to handle that. 
-* The file https://github.com/marysa/SLIM_files/blob/master/slim_realistic_fromCLM5_alb2000_hc2000_rs2000annual_f19_20190621.nc has a spatially varying set of land surface properties, as an example of a slightly less idealized setup for SLIM (spatially varying albedo, evaporative resistance, and aerodynamic roughness - but still spatially uniform soil thermal properties, bucket capacity, etc). 
-* Tweaking the code: the primary file controlling all of the physics in SLIM is `mml_main.F90`, which sits in `SimpleLand/src/main`, or, in the example on Cheyenne, here:  
-`/glade/u/home/mlague/cesm_source/slim_example/SimpleLand/src/main/mml_main.F90`  
-If you want to mess with the physics (make sure you want to do that before starting haha), this is the file to dig into. 
-* If you want to run with a different compset: usually I use the longname option to declare my compset, though I actually did name a few (you can find them in `SimpleLand/cime_config/config_compsets.xml`. For example, instead of using the longname option for your compset, you could use `H` and `K` compsets, which are, respectively, coupled and offline SLIM runs in CESM. E.g. `K_HIST_MMLOFFLINE_GSWP3` which has the longname `HIST_DATM%GSWP3v1_CLM45%BGC_SICE_SOCN_SROF_SGLC_SWAV`, or `H_MML_2000_CAM5_BGC` which has the longname `2000_CAM50_CLM45%BGC_CICE_DOCN%SOM_SROF_SGLC_SWAV`. 
+# Customizing your SLIM run  
+* Take a look at the example input file https://github.com/marysa/SLIM_files/blob/master/globalconst_alpha0.1_soilcv2e6_hc0.1_rs100.0_glc_hc0.01_f19_20170829.nc . You'll want to make a netcdf file like this (or, I suggest, edit this one), to reflect how you want your land surface to look. E.g. if you want your albedo to have a nice pattern, modify the `alb_gvd` (ground visible direct), `alb_gvf` (ground visible diffuse), `alb_gnd`, `alb_gnf` (ground near-ir direct/diffuse) variables. Right now, SLIM takes an input file that is lat x lon x month. If you wanted to prescribe a time-evolving albedo (e.g. a different albedo every year, not just every month), we'd probably have to tweak the code to handle that.  
+* The file https://github.com/marysa/SLIM_files/blob/master/slim_realistic_fromCLM5_alb2000_hc2000_rs2000annual_f19_20190621.nc has a spatially varying set of land surface properties, as an example of a slightly less idealized setup for SLIM (spatially varying albedo, evaporative resistance, and aerodynamic roughness - but still spatially uniform soil thermal properties, bucket capacity, etc).  
+* Tweaking the code: the primary file controlling all of the physics in SLIM is `mml_main.F90`, which sits in `SimpleLand/src/main`, or, in the example on Cheyenne, here:    
+`/glade/u/home/mlague/cesm_source/slim_example/SimpleLand/src/main/mml_main.F90`   
+If you want to mess with the physics (make sure you want to do that before starting haha), this is the file to dig into.  
+* If you want to run with a different compset: usually I use the longname option to declare my compset, though I actually did name a few (you can find them in `SimpleLand/cime_config/config_compsets.xml`. For example, instead of using the longname option for your compset, you could use `H` and `K` compsets, which are, respectively, coupled and offline SLIM runs in CESM. E.g. `K_HIST_MMLOFFLINE_GSWP3` which has the longname `HIST_DATM%GSWP3v1_CLM45%BGC_SICE_SOCN_SROF_SGLC_SWAV`, or `H_MML_2000_CAM5_BGC` which has the longname `2000_CAM50_CLM45%BGC_CICE_DOCN%SOM_SROF_SGLC_SWAV`.   
 
 
 
