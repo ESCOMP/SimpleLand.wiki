@@ -25,7 +25,7 @@ Building a SLIM-CESM run is very similar to building a normal CESM run, just wit
 
 - Right now, if you're running CLM simulations AND SLIM simulations, you need to keep two separate copies of the source code - one for CLM, and one for SLIM. 
 
-- The input files for SLIM are not currently in the main input folder of CESM data on Cheyenne. But, the input files are small and are the main way the user modifies how SLIM looks, so you'll likely want to change this file to control what your land looks like. An example file is included on this page. 
+- The input files for SLIM are not currently in the main input folder of CESM data on Cheyenne. But, the main input file is a fairly small netcdf file, and is the main way the user modifies how SLIM looks. You'll likely want to change this file to control what your land looks like. An example file is linked below. 
 
 
 ***
@@ -45,7 +45,7 @@ These steps should take you from the "download the code from github" step all th
 
 ## Get the code
 1. On github (here, welcome!), navigate to the repository for SLIM: https://github.com/marysa/SimpleLand
-2. Make sure you're on the (as of Sept 2020, anyhow) branch called **cesm2_2_slim**
+2. Make sure you're on the (as of Sept 2020, anyhow) branch called **cesm2_1_slim**
 3. In the terminal/command line, log on to whatever server you'd like your copy of the SLIM source code to live. For me, I'm using Cheyenne - if you use this computer, you can see where I've downloaded the SLIM code here:
 /glade/u/home/mlague/cesm_source/slim_example
 4. Copy the code from github to your folder! e.g.   
