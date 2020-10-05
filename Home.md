@@ -66,7 +66,7 @@ In particular, I'll walk through a SLIM-CAM-SOM example here. We're going to use
 9. Create a case! In this example, my casename is **slim_cam5_som_example**, and I'm creating it with year 2000 co2, orbital forcing, etc, CAM50, a slab ocean (DOCN%SOM), and SLIM - note that in the "land" place, we're telling it we're using CLM50%BGC - but in the actual source code for the land model, CLM has been clobbered and SLIM is sitting there instead. This is why you still have to use this github repo to run SLIM, and is the main hurdle to getting it into CESM properly...  
 `./create_newcase --case /glade/u/home/mlague/cesmruns/simple_land/slim_cam5_som_example --compset 2000_CAM50_CLM50%BGC_CICE_DOCN%SOM_SROF_SGLC_SWAV --res f19_g16 --run-unsupported`  
 
-## Navigate to your new case - we still need to make some tweaks to get this up and running! 
+## Navigate to your new case! 
 I'm going to refer to this as your "case folder".  e.g. for me:  
 `/glade/u/home/mlague/cesmruns/simple_land/slim_cam5_som_example`
 You'll need to make (or copy) some surface data files to get your run going. This includes a file `mml_surdat' that is like `fsurdat' for clm, and basically tells SLIM what its land surface properties are on a lat x lon x month grid. Also, if you're running with a slab ocean (like this example), you may want a qflux file. I've put an example of each of these files (a very idealized SLIM input file where all land looks the same and has an albedo of 0.1, and a qflux file from a coupled CESM1.2 land-atm-ocean run) in a different repo, here: https://github.com/marysa/SLIM_files
