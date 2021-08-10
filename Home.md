@@ -48,6 +48,9 @@ These steps should take you from the "download the code from github" step all th
 2. Make sure you're on the (as of Sept 2020, anyhow) branch called **cesm2_1_slim**
 3. In the terminal/command line, log on to whatever server you'd like your copy of the SLIM source code to live. For me, I'm using Cheyenne - if you use this computer, you can see where I've downloaded the SLIM code here:
 /glade/u/home/mlague/cesm_source/slim_example
+
+NOTE: do not try to download SLIM into an existing CESM codebase. Make a clean, new directory just for the version of the CESM source code including SLIM. You'll download SLIM first using these instructions, then as part of these instructions you'll get the rest of CESM from the CESM github also downloaded into that folder. SLIM "borrows" the CLM's coupling infrastructure, so right now SLIM and CLM can't co-exist in the same codebase. You need one for "regular" CESM and one for "SLIM" CESM.  
+
 4. Copy the code from github to your folder! e.g.   
 `git clone https://github.com/marysa/SimpleLand.git`
 5. You'll now have a folder called "SimpleLand". Open it.   
