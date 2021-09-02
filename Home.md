@@ -78,7 +78,8 @@ You'll need to make (or copy) some surface data files to get your run going. Thi
 
 `/glade/u/home/mlague/cesmruns/simple_land/inputs/global_pert/Cheyenne_inputs/globalconst_alpha0.1_soilcv2e6_hc0.1_rs100.0_glc_hc0.01_f19_20170829.nc`
 
-*NOTE* The above file has intermittently been resulting in a Nan showing up in the land model a few months into the run. It has also... worked just fine. While digging into what is going on here, if you just want to get SLIM running, use the following file instead!
+** *NOTE* ** 👍 
+The above file has intermittently been resulting in a Nan showing up in the land model a few months into the run. It has also... worked just fine. While digging into what is going on here, if you just want to get SLIM running, use the following file instead!
 `https://github.com/marysa/SLIM_files/blob/master/slim_realistic_fromCLM5_alb2000_hc2000_rs2000annual_f19_20190621.nc`
 
 To customize your land surface, you can use either of these files (for the Nan avoidance, preferably use the "realistic" one), load them into python or whatever language you like to edit netcdfs with, and modify the surface properties to be what you want, then save it out as a new file and use that for your run. 
@@ -89,6 +90,9 @@ To customize your land surface, you can use either of these files (for the Nan a
 13. Run `./case.setup`  
 14. Copy the file user_nl_clm from https://github.com/marysa/SLIM_files, or edit the user_nl_clm file that just popped up to point to the input file netcdf file that is going to control what SLIM looks like. E.g. for me, this is the line:  
 `mml_surdat = '/glade/u/home/mlague/cesmruns/simple_land/inputs/global_pert/Cheyenne_inputs/globalconst_alpha0.1_soilcv2e6_hc0.1_rs100.0_glc_hc0.01_f19_20170829.nc'`
+
+*at this point, you should use whatever the file name of the surface data file you're using is, e.g.* `slim_realistic_fromCLM5_alb2000_hc2000_rs2000annual_f19_20190621.nc` instead of `globalconst_alpha0.1_soilcv2e6_hc0.1_rs100.0_glc_hc0.01_f19_20170829.nc`
+
 15. Request SLIM output, and no CLM output.  
 This is another "this is not elegant, we should fix this" thing - right now, even though CLM doesn't run, it initializes **all of the clm variables**. So, to avoid printing a bunch of blank CLM variables to a netcdf file, and to get the SLIM variables instead, you'll want to (a) suppress all history output, then (b) explicitly request whatever variables you want from SLIM. These are the lines `hist_empty_htpaces = .true.` and `hist_fincl1 = ...` in the example user_nl_clm file. 
 16. Another silly thing, which may be specific to Cheyenne and has been fixed in the main CESM release code! Before building, go into the xml file `env_mach_specific.xml`, and move the line `<arg name="labelstdout">-p "%g:"</arg>` so it sits one line higher than it does right now, above `<arg name="anum_tasks"> -np {{ total_tasks }}</arg>`. I'm not kidding. It won't run (on Cheyenne) if you don't do this (or it wouldn't...). I don't know why this is a problem, and why moving the lines fixes it. Erik Kluzek could tell you :p . Note, xml files are very picky about maintaining appropriate spacing - so keep the same indenting that it has right now! Just swap those two lines. 
