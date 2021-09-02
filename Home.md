@@ -75,7 +75,14 @@ I'm going to refer to this as your "case folder".  e.g. for me:
 You'll need to make (or copy) some surface data files to get your run going. This includes a file `mml_surdat' that is like `fsurdat' for clm, and basically tells SLIM what its land surface properties are on a lat x lon x month grid. Also, if you're running with a slab ocean (like this example), you may want a qflux file. I've put an example of each of these files (a very idealized SLIM input file where all land looks the same and has an albedo of 0.1, and a qflux file from a coupled CESM1.2 land-atm-ocean run) in a different repo, here: https://github.com/marysa/SLIM_files
 
 10. You'll need to make (or copy) a surface data file someplace onto the computer/server you're going to be running SLIM from. For example, I've got a file here (and also in the above repo):  
+
 `/glade/u/home/mlague/cesmruns/simple_land/inputs/global_pert/Cheyenne_inputs/globalconst_alpha0.1_soilcv2e6_hc0.1_rs100.0_glc_hc0.01_f19_20170829.nc`
+
+*NOTE* The above file has intermittently been resulting in a Nan showing up in the land model a few months into the run. It has also... worked just fine. While digging into what is going on here, if you just want to get SLIM running, use the following file instead!
+`https://github.com/marysa/SLIM_files/blob/master/slim_realistic_fromCLM5_alb2000_hc2000_rs2000annual_f19_20190621.nc`
+
+To customize your land surface, you can use either of these files (for the Nan avoidance, preferably use the "realistic" one), load them into python or whatever language you like to edit netcdfs with, and modify the surface properties to be what you want, then save it out as a new file and use that for your run. 
+
 11. If you're using a slab ocean, you'll also need a file for q-fluxes. I've got a file here (and also in the above repo):  
 `/glade/p/work/mlague/CESM/som/qflux/pop_frc.b.e11.B1850C5CN.f09_g16.005.082914_j.nc`  
 12. If you're using a slab ocean, copy the file `user_docn.streams.txt.som` from the above repo (https://github.com/marysa/SLIM_files) into your case folder. Inside the `user_docn.streams.txt.som`, update the appropriate lines so the location and name of your qflux file are correct. 
