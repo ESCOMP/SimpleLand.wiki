@@ -3,8 +3,8 @@ Welcome to the SimpleLand wiki!
 THIS IS A WORK IN PROGRESS!!!! Updating instructions as I have the chance! 
 
 
-Note as of Oct. 2021 - you need to use a specific commit of the code:
-1c410dda9b98106dc95f39c8d654d3ae9b881075
+Note as of Oct. 2021 - you need to use a specific commit of the code:  
+`1c410dda9b98106dc95f39c8d654d3ae9b881075`  
 (code is currently being updated by NCAR software engineers to get it into shape for CESM, so the most recent commit may or may not work for you!) 
 
 
