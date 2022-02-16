@@ -3,9 +3,7 @@ Welcome to the SimpleLand wiki!
 THIS IS A WORK IN PROGRESS!!!! Updating instructions as I have the chance! 
 
 
-Note as of Oct. 2021 - you need to use a specific commit of the code:  
-`1c410dda9b98106dc95f39c8d654d3ae9b881075`  
-(code is currently being updated by NCAR software engineers to get it into shape for CESM, so the most recent commit may or may not work for you!) 
+
 
 
 Background Info:
@@ -49,7 +47,7 @@ These steps should take you from the "download the code from github" step all th
 
 ## Get the code
 1. On github (here, welcome!), navigate to the repository for SLIM: https://github.com/marysa/SimpleLand
-2. Make sure you're on the (as of Sept 2020, anyhow) branch called **cesm2_1_slim**
+2. Make sure you're on the (as of Feb 2022, anyhow) branch called **cesm2_1_slim_mml**
 3. In the terminal/command line, log on to whatever server you'd like your copy of the SLIM source code to live. For me, I'm using Cheyenne - if you use this computer, you can see where I've downloaded the SLIM code here:
 /glade/u/home/mlague/cesm_source/slim_example
 
