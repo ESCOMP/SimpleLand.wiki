@@ -48,11 +48,11 @@ where:
 
 NAME is the name of the branch, or some designator of the purpose of this tag.
 This name should NOT begin with any of these prefixes:
-slim
-cesm
-This name should NOT contain any of these characters (which are used as separators in the full tag name):
-.
-_
+- slim
+- cesm
+-This name should NOT contain any of these characters (which are used as separators in the full tag name):
+- .
+- _
 XX is the tag version number along this branch; this should just be incremented when a new tag is truly necessary (e.g., not for every commit along this branch)
 BASELINETAG is the baseline tag on a cesm version branch that this tag is up-to-date with. For example, this could be slim0.1.014 or slim0.1.015_cesm2_1_4-rc.09.
-Example: branch_tags/globaluniform6.n02_slim0.1.015_cesm2_1_4-rc.09
+-Example: branch_tags/globaluniform6.n02_slim0.1.015_cesm2_1_4-rc.09
