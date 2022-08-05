@@ -46,7 +46,7 @@ Detailed instructions coming soon. Below is a work in progress that rapidly dete
 These steps should take you from the "download the code from github" step all they way to "yay, I'm running a SLIM-CESM simulation!"
 
 ## Get the code
-1. On github (here, welcome!), navigate to the repository for SLIM: https://github.com/marysa/SimpleLand
+1. On github (here, welcome!), navigate to the repository for SLIM: https://github.com/ESCOMP/SimpleLand
 2. Make sure you're on the (as of Feb 2022, anyhow) branch called **cesm2_1_slim_mml**
 3. In the terminal/command line, log on to whatever server you'd like your copy of the SLIM source code to live. For me, I'm using Cheyenne - if you use this computer, you can see where I've downloaded the SLIM code here:
 /glade/u/home/mlague/cesm_source/slim_example
@@ -54,7 +54,7 @@ These steps should take you from the "download the code from github" step all th
 NOTE: do not try to download SLIM into an existing CESM codebase. Make a clean, new directory just for the version of the CESM source code including SLIM. You'll download SLIM first using these instructions, then as part of these instructions you'll get the rest of CESM from the CESM github also downloaded into that folder. SLIM "borrows" the CLM's coupling infrastructure, so right now SLIM and CLM can't co-exist in the same codebase. You need one for "regular" CESM and one for "SLIM" CESM.  
 
 4. Copy the code from github to your folder! e.g.   
-`git clone https://github.com/marysa/SimpleLand.git`
+`git clone https://github.com/ESCOMP/SimpleLand.git`
 5. You'll now have a folder called "SimpleLand". Open it.   
 `cd SimpleLand`
 6. Now you'll need to checkout all the "external" components SLIM needs to run - in particular, this is going to go fetch the source code for CAM. To do this, type:  
@@ -75,6 +75,8 @@ In particular, I'll walk through a SLIM-CAM-SOM example here. We're going to use
 I'm going to refer to this as your "case folder".  e.g. for me:  
 `/glade/u/home/mlague/cesmruns/simple_land/slim_cam5_som_example`
 You'll need to make (or copy) some surface data files to get your run going. This includes a file `mml_surdat' that is like `fsurdat' for clm, and basically tells SLIM what its land surface properties are on a lat x lon x month grid. Also, if you're running with a slab ocean (like this example), you may want a qflux file. I've put an example of each of these files (a very idealized SLIM input file where all land looks the same and has an albedo of 0.1, and a qflux file from a coupled CESM1.2 land-atm-ocean run) in a different repo, here: https://github.com/marysa/SLIM_files
+
+Note, there are also sample files that are in the normal CESM inputdata mechanism and will be downloaded for you when you create a case.
 
 10. You'll need to make (or copy) a surface data file someplace onto the computer/server you're going to be running SLIM from. For example, I've got a file here (and also in the above repo):  
 
